@@ -1,0 +1,166 @@
+prefix: '&8[&bexProtect&8]&r '
+
+command:
+  usage: '<prefix>&7Usage: &e/exprotect <reload|undo|status|purge t:30d [filter]|import coreprotect>'
+
+reload:
+  done: '<prefix>&aConfiguration and language reloaded.'
+
+status:
+  info: '<prefix>&7Entries: &e~<entries> &8| &7Queue: &e<pending> &8| &7Database: &e<size> MB &8| &7Rollback running: &e<rollback>'
+
+purge:
+  started: '<prefix>&7Purging entries older than &e<time>&7...'
+  done: '<prefix>&aPurged &e<count> &aentries.'
+
+alerts:
+  foreign-blocks: '<prefix>&c⚠ &e<player> &7broke &c<count> &7blocks placed by &e<owners> &8(<world> <x> <y> <z>)'
+  foreign-containers: '<prefix>&c⚠ &e<player> &7took &c<count> &7items from containers placed by &e<owners> &8(<world> <x> <y> <z>)'
+  hover: '&7Click to look up the last 30 minutes of &e<player>'
+  discord: '⚠ <player> triggered a grief alert: <count> changes affecting <owners> at <world> <x> <y> <z>'
+
+import:
+  started: '<prefix>&7Importing CoreProtect data in the background...'
+  progress: '<prefix>&7Imported &e<count> &7entries so far &8(&7<table>&8)'
+  done: '<prefix>&aImported &e<count> &aentries from &e<source> &ain &e<time>&a. &7Skipped: &e<skipped>&7, items without full metadata: &e<lost>'
+  cancelled: '<prefix>&eImport paused after &6<count> &eentries. Run it again to continue.'
+  running: '<prefix>&cAn import is already running.'
+  not-found: '<prefix>&cNo CoreProtect data found at &e<value>&c.'
+  unsupported-type: '<prefix>&cCoreProtect uses &e<value>&c storage. Only sqlite and mysql can be imported.'
+  invalid-prefix: '<prefix>&cInvalid CoreProtect table prefix: &e<value>'
+  failed: '<prefix>&cImport failed: &e<value>&c. See console for details.'
+
+undo:
+  nothing: '<prefix>&7There is nothing to undo.'
+
+inspector:
+  enabled: '<prefix>&aInspector enabled. &7Left-click a block, right-click a face, container or entity.'
+  disabled: '<prefix>&7Inspector disabled.'
+
+lookup:
+  header: '<prefix>&7Showing &e<shown> &7of &e<total> &7changes:'
+  line: ' &8<time> ago &r<entry> &8(<world> <x> <y> <z>)'
+  empty: '<prefix>&7No changes found.'
+  nothing-nearby: '<prefix>&7No changes within &e<radius> &7blocks, the nearest is &e<distance> &7blocks away. Try &e<command>'
+
+rollback:
+  usage: '<prefix>&7Usage: &e/<command> t:1h &8[&eu:Name&8] [&er:10&8|&e#world&8|&e#global&8] [&ea:break&8] [&eb:stone&8] [&ee:Name&8]'
+  nothing: '<prefix>&7No matching changes found.'
+  nothing-nearby: '<prefix>&7No matching changes within &e<radius> &7blocks, the nearest is &e<distance> &7blocks away. &8» &eClick to use <suggestion>'
+  restore-instead: '<prefix>&7Nothing to restore - &e/restore &7only re-applies rolled back changes. &8» &eClick to use /rollback'
+  suggest-hover: '&7Suggests &e<command>'
+  too-many: '<prefix>&cMore than &e<limit> &cchanges match. Narrow the filter.'
+  queued: '<prefix>&7Another rollback is running, yours is queued &8(&e#<position>&8)&7.'
+  queue-full: '<prefix>&cThe rollback queue is full, please wait.'
+  started: '<prefix>&7Rolling back &e<count> &7changes...'
+  done: '<prefix>&aRolled back &e<count> &achanges in &e<seconds>s&a.'
+  skipped: '<prefix>&e<count> &7changes could not be applied.'
+  undo-hint: '<prefix>&8Use &7/exprotect undo &8to revert this.'
+  cancelled: '<prefix>&7Cancelled.'
+
+restore:
+  started: '<prefix>&7Restoring &e<count> &7changes...'
+  done: '<prefix>&aRestored &e<count> &achanges in &e<seconds>s&a.'
+
+preview:
+  shown: '<prefix>&7Previewing &e<count> &7blocks (only you see them). <apply> <menu> <cancel>'
+  empty: '<prefix>&7No block changes near you to preview.'
+  apply: '&a&l[Apply]'
+  menu: '&e&l[Menu]'
+  cancel: '&c&l[Cancel]'
+
+entry:
+  break: '&c<actor> &7broke &f<target>'
+  place: '&a<actor> &7placed &f<target>'
+  sign: '&e<actor> &7wrote on &f<target>'
+  container-add: '&b<actor> &7added &f<amount>x <target>'
+  container-remove: '&6<actor> &7took &f<amount>x <target>'
+  kill: '&4<actor> &7killed &f<target>'
+  entity-place: '&a<actor> &7placed &f<target>'
+  entity-break: '&c<actor> &7broke &f<target>'
+  chat: '&f<actor>&8: &7<message>'
+  command: '&d<actor> &7ran &f<message>'
+  join: '&a<actor> &7joined'
+  quit: '&7<actor> &8left'
+  drop: '&6<actor> &7dropped &f<amount>x <target>'
+  pickup: '&b<actor> &7picked up &f<amount>x <target>'
+  click: '&3<actor> &7used &f<target>'
+  message-line: '&7<text>'
+  sign-line: '&8» &f<text>'
+  lore:
+    - '&7<time> ago'
+    - '&8<world> &7<x>&8, &7<y>&8, &7<z>'
+  rolled-back: '&8Rolled back'
+  teleport: '&eClick to teleport'
+
+gui:
+  lookup:
+    title: '<dark_gray>Lookup'
+    info:
+      name: '&bLookup'
+      lore:
+        - '&7Filter: &f<filter>'
+        - '&7Changes: &e<total>'
+        - '&7Page: &e<page>&8/&e<pages>'
+    empty:
+      name: '&7No changes found'
+      lore:
+        - '&8Nothing matches this filter.'
+    nearby:
+      name: '&eSearch with <suggestion>'
+      lore:
+        - '&7Nothing within &e<radius> &7blocks.'
+        - '&7The nearest change is &e<distance> &7blocks away.'
+        - ''
+        - '&eClick to search with <suggestion>'
+    previous:
+      name: '&ePrevious page'
+      lore:
+        - '&7Page &e<page>&8/&e<pages>'
+    next:
+      name: '&eNext page'
+      lore:
+        - '&7Page &e<page>&8/&e<pages>'
+  inspect:
+    title: '<dark_gray>Block <x> <y> <z>'
+  close:
+    name: '&cClose'
+    lore: []
+  confirm:
+    rollback-title: '<dark_gray>Confirm rollback'
+    restore-title: '<dark_gray>Confirm restore'
+    summary:
+      name: '&bSummary'
+      lore:
+        - '&7Filter: &f<filter>'
+        - '&7Block changes: &e<blocks>'
+        - '&7Container changes: &e<containers>'
+        - '&7Entity changes: &e<entities>'
+    accept:
+      name: '&aApply &e<total> &achanges'
+      lore:
+        - '&7Revert with &e/exprotect undo&7.'
+    preview:
+      name: '&dPreview'
+      lore:
+        - '&7Shows the result around you'
+        - '&7before anything is changed.'
+    cancel:
+      name: '&cCancel'
+      lore: []
+
+error:
+  player-only: '<prefix>&cOnly players can use this.'
+  no-permission: '<prefix>&cYou lack the permission for this.'
+  query-failed: '<prefix>&cDatabase query failed, check the console.'
+  rollback-failed: '<prefix>&cRollback failed, check the console.'
+  unknown-world: '<prefix>&cWorld &e<value> &cis not loaded.'
+  unknown-param: '<prefix>&cUnknown parameter: &e<value>'
+  invalid-time: '<prefix>&cInvalid time: &e<value> &8(e.g. 30m, 2h, 1d12h)'
+  invalid-radius: '<prefix>&cInvalid radius: &e<value>'
+  radius-too-large: '<prefix>&cThe radius may not exceed &e<value>&c.'
+  console-radius: '<prefix>&cThe console can only use &er:#global &cor &er:#worldname&c.'
+  invalid-action: '<prefix>&cUnknown action: &e<value> &8(block, break, place, sign, container, add, remove, kill, entity, item, drop, pickup, click, chat, command, session)'
+  invalid-block: '<prefix>&cUnknown block, item or entity: &e<value>'
+  time-required: '<prefix>&cA time is required, e.g. &et:1h&c.'
+  purge-too-recent: '<prefix>&cOnly entries older than &e<value> &ccan be purged.'

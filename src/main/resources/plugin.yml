@@ -1,0 +1,51 @@
+name: exProtect
+version: '${version}'
+description: Block, container, entity and chat logging with inspector, lookup, preview, rollback and undo.
+
+main: github.io.vv1sion.exProtect.ExProtect
+api-version: '1.21'
+folia-supported: true
+load: POSTWORLD
+website: github.com/vv1sion
+
+authors: [ vv1sion ]
+
+softdepend: [ floodgate, WorldEdit, FastAsyncWorldEdit ]
+
+libraries:
+  - com.zaxxer:HikariCP:${hikariVersion}
+
+permissions:
+  exprotect.inspect:
+    description: Allows toggling the block inspector.
+    default: op
+  exprotect.lookup:
+    description: Allows looking up logged changes.
+    default: op
+  exprotect.rollback:
+    description: Allows rolling back logged changes.
+    default: op
+  exprotect.restore:
+    description: Allows restoring rolled back changes.
+    default: op
+  exprotect.teleport:
+    description: Allows teleporting to logged changes from the lookup menu.
+    default: op
+  exprotect.reload:
+    description: Allows reloading the configuration.
+    default: op
+  exprotect.status:
+    description: Allows viewing database and queue status.
+    default: op
+  exprotect.alerts:
+    description: Receives grief alerts.
+    default: op
+  exprotect.alerts.exempt:
+    description: Never triggers grief alerts.
+    default: false
+  exprotect.import:
+    description: Allows importing data from CoreProtect.
+    default: op
+  exprotect.purge:
+    description: Allows purging old log entries.
+    default: op

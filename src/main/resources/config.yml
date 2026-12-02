@@ -1,0 +1,92 @@
+storage:
+  type: sqlite
+  file: data.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: exprotect
+    username: exprotect
+    password: ''
+    pool-size: 6
+    properties:
+      useSSL: false
+      allowPublicKeyRetrieval: true
+
+logging:
+  rejected-retry-minutes: 30
+  block-break: true
+  block-place: true
+  physics: true
+  buckets: true
+  liquids: true
+  explosions: true
+  fire: true
+  pistons: true
+  signs: true
+  entity-changes: true
+  containers: true
+  hoppers: true
+  worldedit: true
+  entities: true
+  kills: true
+  items: true
+  interactions: true
+  chat: true
+  commands: true
+  sessions: true
+  hidden-commands:
+    - login
+    - l
+    - register
+    - reg
+    - changepassword
+    - changepw
+    - unregister
+    - unreg
+    - changepass
+    - email
+    - 2fa
+    - totp
+    - authme
+    - nlogin
+    - recovery
+  disabled-worlds: []
+  flush-interval-millis: 500
+  batch-size: 1000
+  max-queue: 500000
+  journal-sync-millis: 20
+
+retention-days: 30
+
+lookup:
+  default-radius: 10
+  max-radius: 100
+
+rollback:
+  max-changes: 250000
+  max-queue: 10
+  chunks-per-tick: 8
+  entries-per-tick: 2000
+
+alerts:
+  enabled: true
+  window-seconds: 60
+  cooldown-seconds: 120
+  foreign-blocks: 20
+  foreign-container-items: 64
+  discord-webhook: ''
+
+gui:
+  open-sound: item.book.page_turn
+  click-sound: ui.button.click
+
+sounds:
+  inspector-on: block.note_block.pling
+  inspector-off: block.note_block.bass
+  confirm: block.note_block.chime
+  cancel: block.note_block.bass
+  preview: block.amethyst_block.chime
+  rollback-done: entity.player.levelup
+  error: entity.villager.no
+  reload: block.note_block.pling
+  alert: block.note_block.bell
